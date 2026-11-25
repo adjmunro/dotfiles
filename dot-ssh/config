@@ -22,19 +22,16 @@ Host github-alphero
 
 ### Tailnet (MagicDNS names only!) ###
 
-# Offsite-Mirror
-Host abra
-	IdentityFile ~/.ssh/abra.pub
+# Claude's own account on every host, with one key (see _docs/Tailnet.md).
+Match user claude host abra,magikarp,snorlax
+	IdentityFile ~/.ssh/claude.pub
 	IdentitiesOnly yes
 
-# Desktop
-Host magikarp
-	IdentityFile ~/.ssh/magikarp.pub
-	IdentitiesOnly yes
-
-# Storage
-Host snorlax
-	IdentityFile ~/.ssh/snorlax.pub
+# Your account on every host, with one key. abra: offsite mirror,
+# magikarp: desktop, snorlax: storage. Add new hosts to both lists.
+Host abra magikarp snorlax
+	User adjmunro
+	IdentityFile ~/.ssh/tailnet.pub
 	IdentitiesOnly yes
 
 # 1Password's agent socket. Linux creates it here; on macOS it is a symlink to
