@@ -34,6 +34,14 @@ Host abra magikarp snorlax
 	IdentityFile ~/.ssh/tailnet.pub
 	IdentitiesOnly yes
 
+# Share one connection per user and host, kept for 16h after the last session
+# closes, so one fingerprint covers a day of agent work. Applies to both
+# accounts above. Sockets live in ~/.ssh/cm (must exist).
+Host abra magikarp snorlax
+	ControlMaster auto
+	ControlPath ~/.ssh/cm/%r@%h:%p
+	ControlPersist 16h
+
 # 1Password's agent socket. Linux creates it here; on macOS it is a symlink to
 # the app's Group Container socket, made by _01_env/50-1password.zsh.
 Host *
