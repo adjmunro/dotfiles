@@ -36,7 +36,7 @@ Host abra magikarp snorlax
 
 # Share one connection per user and host, kept for 16h after the last session
 # closes, so one fingerprint covers a day of agent work. Applies to both
-# accounts above. Sockets live in ~/.ssh/cm (must exist).
+# accounts above. Sockets live in ~/.ssh/cm, made by _01_env/50-ssh.zsh.
 Host abra magikarp snorlax
 	ControlMaster auto
 	ControlPath ~/.ssh/cm/%r@%h:%p
