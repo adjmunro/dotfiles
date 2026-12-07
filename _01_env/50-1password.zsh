@@ -16,3 +16,10 @@ fi
 if [[ -S ~/.1password/agent.sock ]]; then
     export SSH_AUTH_SOCK=~/.1password/agent.sock
 fi
+
+# Turn on op's desktop app integration (Touch ID sign-in) without relying on
+# 1Password's settings.json, which macOS stops terminals reading unless they
+# have Full Disk Access.
+if macos; then
+    export OP_BIOMETRIC_UNLOCK_ENABLED=true
+fi
